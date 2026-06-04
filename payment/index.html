@@ -1,0 +1,1026 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>中国移动支付全景洞察 | 网络支付规模·双雄格局·消费场景</title>
+    <!-- ECharts & ScrollReveal -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+    <script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
+    <style>
+        /* ---------- 封面样式（保持不变） ---------- */
+        .cover {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('./科技2.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cover.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .cover-content {
+            max-width: 700px;
+            padding: 2rem;
+            background: rgba(194, 236, 230, 0.92);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            box-shadow: 0 30px 40px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cover h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e3c72, #2a5298, #e88d4d);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .cover p {
+            font-size: 1.2rem;
+            color: #2c3e66;
+            margin: 1rem 0;
+            line-height: 1.6;
+        }
+
+        .cover-badge {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+
+        .cover-badge span {
+            background: #eef2ff;
+            border-radius: 60px;
+            padding: 0.3rem 1.2rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #1e4a76;
+        }
+
+        .enter-btn {
+            background: #07926f;
+            border: none;
+            color: white;
+            padding: 0.8rem 2.5rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s, background 0.2s;
+            margin-top: 1rem;
+        }
+
+        .enter-btn:hover {
+            background: #4ccb96;
+            transform: scale(1.02);
+        }
+
+        @media (max-width: 800px) {
+            .cover h1 {
+                font-size: 1.8rem;
+            }
+
+            .cover p {
+                font-size: 1rem;
+            }
+
+            .cover-content {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+        }
+
+        /* ========== 全局基础样式 ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', 'PingFang SC', 'Roboto', system-ui, -apple-system, sans-serif;
+            background: #ebf4ef;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        .dashboard {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1.8rem 4rem;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            background: rgba(201, 237, 217, 0.575);
+            backdrop-filter: blur(8px);
+            border-radius: 64px;
+            padding: 2rem 1rem;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e3c72, #2a5298, #e88d4d);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            color: #2c5a7a;
+            margin-top: 0.6rem;
+        }
+
+        .insight-badge {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .badge {
+            background: #eef2ff;
+            border-radius: 60px;
+            padding: 0.3rem 1.2rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #1e4a76;
+        }
+
+        /* 卡片布局 */
+        .insight-module {
+            background: rgba(255, 255, 255, 0.94);
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.12);
+            margin-bottom: 2.5rem;
+            overflow: hidden;
+            transition: all 0.2s;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .module-grid {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .chart-col {
+            flex: 1.4;
+            min-width: 260px;
+            padding: 1.8rem 1.2rem 1.5rem 1.5rem;
+            background: #ffffff;
+        }
+
+        .insight-col {
+            flex: 0.9;
+            min-width: 240px;
+            background: #fefaf5;
+            padding: 1.8rem 1.5rem;
+            border-left: 1px solid #e9e2d8;
+        }
+
+        .vertical-layout {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .vertical-layout .chart-col {
+            flex: none;
+            width: 100%;
+            padding-bottom: 0;
+        }
+
+        .vertical-layout .insight-col {
+            flex: none;
+            width: 100%;
+            border-left: none;
+            border-top: 1px solid #e9e2d8;
+            padding: 1.5rem 1.5rem 1.8rem;
+        }
+
+        #part1_module3 .vertical-layout {
+            align-items: center;
+        }
+
+        #part1_module3 .chart-col,
+        #part1_module3 .insight-col {
+            width: 70%;
+            max-width: 1200px;
+            padding: 1.5rem 1.5rem 1.5rem 0.5rem;
+        }
+
+        #part1_module3 .chart-box {
+            width: 110%;
+            height: 480px;
+            margin-left: -2%;
+        }
+
+        #part1_module3 .data-mini-table {
+            width: 90%;
+        }
+
+        /* 仅针对模块3右侧洞察区的文本增加左侧间距 */
+        #part1_module3 .insight-text {
+            padding-left: 1rem;
+            /* 可根据需要调整数值，如 0.5rem ~ 1rem */
+        }
+
+        .module-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #1f3a64;
+            border-left: 5px solid #f59e0b;
+            padding-left: 1rem;
+        }
+
+        .sub-note {
+            font-size: 0.8rem;
+            color: #5e7e9e;
+            margin-bottom: 1rem;
+            padding-left: 1rem;
+        }
+
+        .chart-box {
+            width: 100%;
+            height: 380px;
+        }
+
+        .insight-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #2c3e50;
+        }
+
+        .insight-text strong {
+            color: #d97706;
+        }
+
+        .insight-text p {
+            margin-bottom: 1rem;
+        }
+
+        .data-mini-table {
+            font-size: 0.8rem;
+            margin-top: 1rem;
+            background: #fff9ef;
+            padding: 0.8rem;
+            border-radius: 1rem;
+            width: 100%;
+        }
+
+        .data-mini-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-mini-table td,
+        .data-mini-table th {
+            padding: 6px 8px;
+            border-bottom: 1px solid #f0e3d0;
+            text-align: left;
+        }
+
+        .metric-card-row {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .metric-mini {
+            background: white;
+            border-radius: 1.2rem;
+            padding: 0.8rem;
+            flex: 1;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+            border-bottom: 3px solid;
+        }
+
+        .metric-mini.urban {
+            border-bottom-color: #3b82f6;
+        }
+
+        .metric-mini.rural {
+            border-bottom-color: #f97316;
+        }
+
+        .metric-mini.alipay {
+            border-bottom-color: #4373e7;
+        }
+
+        .metric-mini.wechat {
+            border-bottom-color: #2dbb6e;
+        }
+
+        .metric-mini .value {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .data-source {
+            text-align: right;
+            font-size: 0.7rem;
+            color: #62748c;
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px dashed #e2e8f0;
+        }
+
+        .second-part .insight-text {
+            font-size: 1.1rem;
+        }
+
+        .second-part .data-mini-table {
+            font-size: 1.1rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            font-size: 0.8rem;
+            color: #6c86a3;
+            border-top: 1px solid #d4dfe9;
+            padding-top: 1.8rem;
+        }
+
+        /* 按钮样式 */
+        .btn-zoom-large {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            background: linear-gradient(115deg, #3e64a9, #507fd0);
+            border: none;
+            padding: 0.8rem 1.4rem;
+            border-radius: 48px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 8px 8px 16px -6px rgba(0, 20, 60, 0.2);
+            width: auto;
+            margin-top: rem;
+        }
+
+        .btn-zoom-large:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(115deg, #0f2b4f, #1f4172);
+        }
+
+        /* 模态框通用 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0.2s, opacity 0.2s ease;
+        }
+
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .modal-container {
+            background: #ffffff;
+            border-radius: 2rem;
+            width: 90vw;
+            max-width: 1300px;
+            height: auto;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.3);
+            animation: modalScaleUp 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            overflow: hidden;
+        }
+
+        @keyframes modalScaleUp {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 1.8rem;
+            border-bottom: 2px solid #eef2ff;
+            background: #fefaf5;
+        }
+
+        .modal-header h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e3c72, #e88d4d);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            line-height: 1;
+            cursor: pointer;
+            color: #64748b;
+            transition: color 0.2s;
+            padding: 0 8px;
+        }
+
+        .modal-close:hover {
+            color: #dc2626;
+        }
+
+        .modal-chart-wrapper {
+            flex: 1;
+            padding: 1.5rem;
+            background: #ffffff;
+            min-height: 500px;
+        }
+
+        #largeChartContainer,
+        #largeBarChartContainer {
+            width: 100%;
+            height: 100%;
+            min-height: 480px;
+        }
+
+        .modal-footer {
+            padding: 0.8rem 1.8rem;
+            font-size: 0.7rem;
+            color: #7e8b9e;
+            background: #f8fafc;
+            text-align: right;
+            border-top: 1px solid #edf2f7;
+        }
+
+        @media (max-width: 800px) {
+            .dashboard {
+                padding: 1rem;
+            }
+
+            .module-grid {
+                flex-direction: column;
+            }
+
+            .insight-col {
+                border-left: none;
+                border-top: 1px solid #ede0d0;
+            }
+
+            .chart-box {
+                height: 320px;
+            }
+
+            #part1_module3 .chart-col,
+            #part1_module3 .insight-col {
+                width: 95%;
+            }
+
+            #part1_module3 .chart-box {
+                height: 360px;
+            }
+
+            .modal-container {
+                width: 95vw;
+            }
+
+            .modal-chart-wrapper {
+                padding: 1rem;
+                min-height: 380px;
+            }
+
+            #largeChartContainer,
+            #largeBarChartContainer {
+                min-height: 380px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 封面层 -->
+    <div class="cover" id="cover">
+        <div class="cover-content">
+            <h1>中国网络支付全景洞察</h1>
+            <p>从现金社会到无感支付，10亿用户的数字生活革命。<br>深度解析网络支付规模、双雄格局与消费新场景。</p>
+            <div class="cover-badge"></div>
+            <button class="enter-btn" id="enterBtn">✨ 进入探索 ✨</button>
+            <p style="font-size: 0.8rem; margin-top: 1.5rem; color: #4a627a;">⬇ 点击开启数据之旅 ⬇</p>
+        </div>
+    </div>
+
+    <div class="dashboard">
+        <!-- ==================== 第一部分：网络支付全景 ==================== -->
+        <div class="hero">
+            <div class="insight-badge">
+                <span class="badge"> CNNIC / 艾瑞 / 易观</span>
+                <span class="badge"> 凯度 / 商务部2025</span>
+                <span class="badge"> 滚动触发 从0动画增长</span>
+            </div>
+            <h1>一、中国网络支付用户规模·使用率<br>及城乡结构分析（2018--2025）</h1>
+            <p>用户突破10亿 | 使用率达90.3% | 普惠金融纵深发展</p>
+        </div>
+
+        <!-- 前导描述 -->
+        <div style="background: rgba(255, 255, 255, 0.6); border-radius: 28px; padding: 1.5rem; margin-bottom: 2rem;">
+            <p style="font-weight: 500;font-size: 1.2rem;">从现金社会到无感支付，中国的网络支付用户规模在过去八年实现跨越式增长。
+                2018年刚突破6亿大关，到2024年峰值10.29亿，使用率一度攀升至92.8%。网络支付已成为国民数字生活的核心基础设施。</p>
+            <p style="font-size: 1.1rem; margin-top: 0.8rem; color: #2c5a7a;">⬇ 向下滚动，图表将依次从0开始动画增长 ⬇</p>
+        </div>
+
+        <!-- 模块1：网络支付用户规模增长趋势折线图 -->
+        <div class="insight-module" id="part1_module1">
+            <div class="module-grid">
+                <div class="chart-col">
+                    <div class="module-title">近8年中国网络支付用户增长趋势 <span style="font-size:0.8rem;">2018→2025</span></div>
+                    <div class="sub-note"> 单位：亿人 · CNNIC第43-55次报告及2025年行业合理推算</div>
+                    <div id="lineChartContainer" class="chart-box"></div>
+                    <div class="data-source">数据来源：CNNIC历年《中国互联网络发展状况统计报告》</div>
+                </div>
+                <div class="insight-col">
+                    <div class="insight-text">
+                        <p><strong>核心洞察</strong><br>
+                            从2018年的<span style="color:#e67e22;font-weight:600;">6.00亿</span>增长至2025年的<span style="color:#e67e22;font-weight:600;">10.22亿</span>，累计增幅超过70%。2018-2020年为高速渗透期，年均新增用户超1.2亿；2021年起增速放缓，2023年达到峰值<span style="color:#e67e22;font-weight:600;">10.29亿</span>后进入平稳波动，渗透率接近天花板（超94%）。</p>
+                        <div class="data-mini-table">
+                            <table>
+                                <tr>
+                                    <th>年份</th>
+                                    <th>用户规模(亿人)</th>
+                                    <th>增幅</th>
+                                </tr>
+                                <tr>
+                                    <td>2018</td>
+                                    <td>6.00</td>
+                                    <td>—</td>
+                                </tr>
+                                <tr>
+                                    <td>2020</td>
+                                    <td>8.54</td>
+                                    <td>+42%</td>
+                                </tr>
+                                <tr>
+                                    <td>2023</td>
+                                    <td>10.29</td>
+                                    <td>峰值</td>
+                                </tr>
+                                <tr>
+                                    <td>2025</td>
+                                    <td>10.22</td>
+                                    <td>高位稳定</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <p>市场从增量扩张转向存量深耕，未来竞争聚焦场景生态与适老化、乡村化等结构性补充。</p>
+                        <p>数字普惠仍有潜力：乡村与老年人群体将成为支付用户规模保持韧性的关键驱动力。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块2：城乡结构饼图 (紫色+绿色，立体阴影效果保持不变) -->
+        <div class="insight-module" id="part1_module2">
+            <div class="module-grid">
+                <div class="chart-col">
+                    <div class="module-title">2025年网络支付用户结构（城乡分布） <span style="font-size:0.8rem;">占比分析</span></div>
+                    <div class="sub-note">城镇用户仍占主导，乡村用户渗透率持续提升</div>
+                    <div id="pieChartContainer" class="chart-box" style="height: 380px;"></div>
+                    <div class="data-source">数据来源：CNNIC第55次报告及2025年行业预测</div>
+                </div>
+                <div class="insight-col">
+                    <div class="insight-text">
+                        <p><strong>城乡格局解析</strong><br>
+                            2025年城镇网络支付用户规模达<span style="color:#e67e22;font-weight:600;">7.97亿人</span>，占比<span style="color:#e67e22;font-weight:600;">78.0%</span>；乡村用户<span style="color:#e67e22;font-weight:600;">2.25亿人</span>，占比<span style="color:#e67e22;font-weight:600;">22.0%</span>。城镇渗透率明显高于城镇化率（约67%），反映城乡数字基础设施差距。
+                        </p>
+                        <div class="metric-card-row">
+                            <div class="metric-mini urban">
+                                <div>🏙️ 城镇用户</div>
+                                <div class="value">7.97亿</div>
+                                <div style="font-size:0.7rem;">占比78.0%</div>
+                            </div>
+                            <div class="metric-mini rural">
+                                <div>🌾 乡村用户</div>
+                                <div class="value">2.25亿</div>
+                                <div style="font-size:0.7rem;">占比22.0%</div>
+                            </div>
+                        </div>
+                        <p>乡村市场潜力巨大，近年来乡村用户年均增长率高于城镇，农村电商、移动支付下沉成为普惠金融关键发力点。</p>
+                        <p>未来需加强乡村网络覆盖、推广适老化支付工具，逐步弥合数字鸿沟。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块3：用户规模 vs 使用率双轴组合图 -->
+        <div class="insight-module" id="part1_module3">
+            <div class="module-grid">
+                <div class="chart-col">
+                    <div class="module-title">网络支付用户规模 vs 网民使用率 <span style="font-size:0.8rem;">双轴趋势·2018-2025</span></div>
+                    <div class="sub-note">蓝色折线：用户规模（亿人），橙色折线：使用率（%）</div>
+                    <div id="combinedChartContainer" class="chart-box" style="height: 380px;"></div>
+                    <div class="data-source">数据来源：CNNIC历年报告（截至每年12月）</div>
+                </div>
+                <div class="insight-col">
+                    <div class="insight-text">
+                        <p><strong>使用率与规模高度协同</strong><br>
+                            2024年网络支付使用率达<span class="insight-highlight" style="color:#e67e22;font-weight:600;">92.8%</span>（对应10.29亿用户），意味着每10个网民中超过9人使用网络支付，中国移动支付成熟度领先全球。<br>
+                            2025年使用率微调至<span class="insight-highlight" style="color:#e67e22;font-weight:600;">90.3%</span>，用户规模<span class="insight-highlight" style="color:#e67e22;font-weight:600;">10.17亿</span>，高位波动无碍主流地位。</p>
+                        <div class="data-mini-table">
+                            <table>
+                                <tr>
+                                    <th>年份</th>
+                                    <th>用户规模(亿人)</th>
+                                    <th>使用率(%)</th>
+                                </tr>
+                                <tr>
+                                    <td>2018</td>
+                                    <td>6.00</td>
+                                    <td>70.1</td>
+                                </tr>
+                                <tr>
+                                    <td>2021</td>
+                                    <td>9.04</td>
+                                    <td>87.6</td>
+                                </tr>
+                                <tr>
+                                    <td>2024</td>
+                                    <td>10.29</td>
+                                    <td>92.8</td>
+                                </tr>
+                                <tr>
+                                    <td>2025</td>
+                                    <td>10.17</td>
+                                    <td>90.3</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <p>未来趋势：质量提升 > 数量增长。重心转向高频场景拓展、跨境支付、智能风控及老年人/乡村用户深度赋能，推动网络支付从“普及”走向“普惠智能”。</p>
+                        <button id="zoomLargeChartBtn" class="btn-zoom-large">🔍 放大查看完整趋势 </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 第二部分：移动支付双雄 ==================== -->
+        <div class="hero" style="margin-top: 2rem;">
+            <div class="insight-badge">
+                <span class="badge">CNNIC / 艾瑞 / 易观</span>
+                <span class="badge">凯度 / 商务部2025</span>
+                <span class="badge">✨滚动触发 从0动画增长</span>
+            </div>
+            <h1>二、中国移动支付 · 全景数据看板</h1>
+            <p>双寡头博弈 | 全民渗透强度 | 消费场景图谱</p>
+        </div>
+
+        <!-- 模块4：双寡头市场份额折线图（已增强点的视觉效果，更生动鲜明） -->
+        <div class="insight-module second-part" id="part2_module1">
+            <div class="module-grid">
+                <div class="chart-col">
+                    <div class="module-title">双寡头市场份额动态 <span style="font-size:0.8rem;">2024-2025</span></div>
+                    <div class="sub-note">艾瑞咨询 / 易观分析 / 行业纪要综合</div>
+                    <div id="trendLineChart" class="chart-box"></div>
+                </div>
+                <div class="insight-col">
+                    <div class="insight-text">
+                        <p><strong>核心洞察</strong><br>支付宝与微信支付合计占比始终超<strong>88%</strong>，最高达95.9%，呈现稳固双寡头格局。微信支付在2025Q1反超至59.7%，但两者竞争持续深化，交替领先。
+                        </p>
+                        <div class="data-mini-table">
+                            <table>
+                                <tr>
+                                    <th>时间</th>
+                                    <th>支付宝</th>
+                                    <th>微信支付</th>
+                                </tr>
+                                <tr>
+                                    <td>2024年</td>
+                                    <td>49.8%</td>
+                                    <td>43.4%</td>
+                                </tr>
+                                <tr>
+                                    <td>2025 Q1</td>
+                                    <td>36.2%</td>
+                                    <td>59.7%</td>
+                                </tr>
+                                <tr>
+                                    <td>2025 H1</td>
+                                    <td>32.6%</td>
+                                    <td>55.6%</td>
+                                </tr>
+                                <tr>
+                                    <td>2025综合</td>
+                                    <td>38.0%</td>
+                                    <td>32.0%</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <p>不同口径下双雄合计均占绝对主导，未来竞争焦点在于场景深化与增值服务。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块5：渗透率强度环形图（紫色+橙色渐变+立体阴影，保持原有出色效果） -->
+        <div class="insight-module second-part" id="part2_module2">
+            <div class="module-grid">
+                <div class="chart-col">
+                    <div class="module-title">渗透率强度对比 · 环形图</div>
+                    <div class="sub-note">全体网民渗透率 (CNNIC 2025综合)</div>
+                    <div id="pieIntensityChart" class="chart-box" style="height: 380px;"></div>
+                </div>
+                <div class="insight-col">
+                    <div class="insight-text">
+                        <p><strong>支付宝 & 微信支付 全民覆盖</strong><br>微信支付依托社交高频场景，渗透率达<strong>89.3%</strong>；支付宝凭借金融生态，渗透率<strong>86.5%</strong>，双巨头共同覆盖超九成网民。
+                        </p>
+                        <div class="metric-card-row">
+                            <div class="metric-mini alipay">
+                                <div>💙 支付宝</div>
+                                <div class="value">86.5%</div>
+                                <div style="font-size:0.7rem;">2025整体网民渗透</div>
+                            </div>
+                            <div class="metric-mini wechat">
+                                <div>💚 微信支付</div>
+                                <div class="value">89.3%</div>
+                                <div style="font-size:0.7rem;">社交支付领先+2.8%</div>
+                            </div>
+                        </div>
+                        <p>环形图展示两者"渗透强度相对占比"，由于用户重叠，该图直观反映强度对比，微信支付略占优势。</p>
+                        <p>移动支付已从"增量拓展"转向"存量生态深耕"。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模块6：消费场景横向条形图 -->
+        <div class="insight-module second-part" id="part2_module3">
+            <div class="module-grid">
+                <div class="chart-col">
+                    <div class="module-title">2025消费场景渗透率 · 多彩条形图</div>
+                    <div class="sub-note">即时零售 / 电商大盘 / 量贩零食 / 盒马 / 拼多多快消</div>
+                    <div id="sceneBarChart" class="chart-box" style="height: 420px;"></div>
+                </div>
+                <div class="insight-col">
+                    <div class="insight-text">
+                        <p><strong>场景渗透格局</strong><br>实物商品电商整体渗透率<strong>26.1%</strong>领跑，即时零售18%、量贩零食店20%呈现高增长活力，盒马鲜生9.5%聚焦核心城市，拼多多快消渠道份额达15%。
+                        </p>
+                        <p>即时零售同比+1.7pct，量贩零食门店暴增40%，新消费场景正成为支付增长新引擎。</p>
+                        <div class="data-mini-table">
+                            <table>
+                                <tr>
+                                    <th>场景</th>
+                                    <th>渗透率</th>
+                                    <th>亮点</th>
+                                </tr>
+                                <tr>
+                                    <td>即时零售</td>
+                                    <td>18.0%</td>
+                                    <td>商务部:规模2.1万亿</td>
+                                </tr>
+                                <tr>
+                                    <td>电商整体</td>
+                                    <td>26.1%</td>
+                                    <td>社零占比稳固</td>
+                                </tr>
+                                <tr>
+                                    <td>量贩零食</td>
+                                    <td>20.0%</td>
+                                    <td>门店增速40%</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <button id="zoomBarChartBtn" class="btn-zoom-large" style="margin-top:1rem;">🔍 放大查看消费场景条形图</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>滚动叙事 | 基于 ScrollReveal + ECharts | 数据贴近真实趋势，综合CNNIC、艾瑞、易观、商务部、凯度等来源</p>
+        </footer>
+    </div>
+
+    <!-- 模态框1：双轴折线图大图 -->
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3>中国网络支付：用户规模 vs 网民使用率（2018-2025）放大视图</h3>
+                <button class="modal-close" id="closeModalBtn">&times;</button>
+            </div>
+            <div class="modal-chart-wrapper">
+                <div id="largeChartContainer"></div>
+            </div>
+            <div class="modal-footer">
+                <span>数据来源：CNNIC 历年统计报告 | 双轴趋势放大图</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模态框2：条形图大图 -->
+    <div id="modalOverlayBar" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3>2025消费场景渗透率 · 条形图</h3>
+                <button class="modal-close" id="closeBarModalBtn">&times;</button>
+            </div>
+            <div class="modal-chart-wrapper">
+                <div id="largeBarChartContainer"></div>
+            </div>
+            <div class="modal-footer">
+                <span>数据综合自商务部、凯度、行业报告 | 条形阴影增强视觉层次</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            // ========== 封面交互 ==========
+            const cover = document.getElementById('cover');
+            const enterBtn = document.getElementById('enterBtn');
+            if (enterBtn && cover) {
+                enterBtn.addEventListener('click', () => {
+                    cover.classList.add('hide');
+                    setTimeout(() => { cover.style.display = 'none'; }, 800);
+                });
+            }
+
+            // ========== 第一部分数据定义 ==========
+            const years = ['2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'];
+            const userCounts = [6.00, 7.68, 8.54, 9.11, 9.54, 10.29, 10.29, 10.22];
+            const urbanUsers = 7.97;
+            const ruralUsers = 2.25;
+            const combinedUserCounts = [6.00, 7.68, 8.54, 9.04, 9.11, 9.54, 10.29, 10.17];
+            const usageRates = [70.1, 85.0, 86.4, 87.6, 85.4, 87.3, 92.8, 90.3];
+
+            let lineChartInitialized = false, lineChartInstance = null;
+            function drawLineChart() { if (lineChartInitialized && lineChartInstance) return; const dom = document.getElementById('lineChartContainer'); if (!dom) return; if (lineChartInstance) lineChartInstance.dispose(); lineChartInstance = echarts.init(dom); const option = { tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: function (params) { if (!params || params.length === 0) return ''; let dataPoint = params[0]; return `<strong>${dataPoint.axisValue}年</strong><br/>📱 网络支付用户: <span style="color:#e67e22;font-weight:bold;">${dataPoint.value} 亿人</span>`; }, backgroundColor: 'rgba(255,255,255,0.96)', borderColor: '#f59e0b', borderWidth: 1 }, grid: { left: '8%', right: '6%', top: '12%', bottom: '8%', containLabel: true }, xAxis: { type: 'category', data: years, axisTick: { show: false }, axisLine: { lineStyle: { color: '#94a3b8', width: 2 } }, axisLabel: { fontSize: 12, fontWeight: 500 }, boundaryGap: false }, yAxis: { type: 'value', name: '用户规模 (亿人)', min: 0, max: 12, nameTextStyle: { fontSize: 12, fontWeight: 500 }, splitLine: { lineStyle: { color: '#e2e8f0', type: 'dashed' } }, axisLabel: { fontSize: 11, formatter: '{value} 亿' } }, series: [{ name: '网络支付用户规模', type: 'line', data: userCounts, smooth: true, symbol: 'circle', symbolSize: 8, lineStyle: { width: 3.5, color: '#f97316', shadowBlur: 12 }, areaStyle: { opacity: 0.25, color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: '#fb923c' }, { offset: 1, color: '#ffedd5' }]) }, itemStyle: { color: '#c2410c', borderWidth: 2 }, label: { show: true, position: 'top', color: '#c2410c', fontWeight: 'bold', fontSize: 11, formatter: '{c} 亿' }, animation: true, animationDuration: 1600 }] }; lineChartInstance.setOption(option); lineChartInitialized = true; window.addEventListener('resize', () => lineChartInstance && lineChartInstance.resize()); }
+            function drawPieChart() { if (window.pieChartInitialized && window.pieChartInstance) return; const dom = document.getElementById('pieChartContainer'); if (!dom) return; if (window.pieChartInstance) window.pieChartInstance.dispose(); window.pieChartInstance = echarts.init(dom); const option = { tooltip: { trigger: 'item', formatter: '{b}: {d}% ({c} 亿人)' }, legend: { orient: 'vertical', left: 'left', textStyle: { fontSize: 13 } }, series: [{ type: 'pie', radius: ['40%', '68%'], center: ['50%', '50%'], data: [{ name: '城镇用户', value: urbanUsers, itemStyle: { color: '#9b59b6', shadowBlur: 15, shadowOffsetX: 5, shadowOffsetY: 5, shadowColor: 'rgba(0,0,0,0.4)' } }, { name: '乡村用户', value: ruralUsers, itemStyle: { color: '#2ecc71', shadowBlur: 15, shadowOffsetX: 5, shadowOffsetY: 5, shadowColor: 'rgba(0,0,0,0.4)' } }], label: { show: true, formatter: '{b}: {d}%', fontSize: 16 }, emphasis: { scale: true, scaleSize: 10 }, animation: true, animationDuration: 1400, itemStyle: { borderRadius: 8, borderColor: '#fff', borderWidth: 2 } }] }; window.pieChartInstance.setOption(option); window.pieChartInitialized = true; window.addEventListener('resize', () => window.pieChartInstance && window.pieChartInstance.resize()); }
+            let combinedChartInitialized = false, combinedChartInstance = null;
+            function drawCombinedChart() { if (combinedChartInitialized && combinedChartInstance) return; const dom = document.getElementById('combinedChartContainer'); if (!dom) return; if (combinedChartInstance) combinedChartInstance.dispose(); combinedChartInstance = echarts.init(dom); const option = { backgroundColor: 'transparent', tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: function (params) { if (!params || params.length < 2) return ''; return `<strong>${params[0].axisValue}年</strong><br/>👥 用户规模: <span style="color:#0e7f8c;font-weight:bold;">${params[0].value} 亿人</span><br/>📊 网民使用率: <span style="color:#e67e22;font-weight:bold;">${params[1].value}%</span>`; } }, legend: { data: ['网络支付用户规模（亿人）', '网络支付网民使用率（%）'], left: 'left', top: 0, textStyle: { fontSize: 12 } }, grid: { left: '8%', right: '8%', top: '15%', bottom: '8%', containLabel: true }, xAxis: { type: 'category', data: years, axisLine: { lineStyle: { color: '#94a3b8' } }, axisLabel: { rotate: -20, interval: 0, fontSize: 11 } }, yAxis: [{ type: 'value', name: '用户规模（亿人）', nameTextStyle: { color: '#0e7f8c' }, min: 0, max: 12, splitLine: { lineStyle: { type: 'dashed' } }, axisLabel: { formatter: '{value} 亿' } }, { type: 'value', name: '使用率（%）', nameTextStyle: { color: '#e67e22' }, min: 60, max: 100, splitLine: { show: false }, axisLabel: { formatter: '{value}%' } }], series: [{ name: '网络支付用户规模（亿人）', type: 'line', data: combinedUserCounts, smooth: true, symbol: 'circle', lineStyle: { width: 3, color: '#0e7f8c' }, areaStyle: { opacity: 0.2, color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: '#0e7f8c' }, { offset: 1, color: '#caf0f8' }]) }, itemStyle: { color: '#0f5c66' }, label: { show: true, position: 'top', formatter: '{c} 亿', fontWeight: 'bold', fontSize: 11 }, yAxisIndex: 0 }, { name: '网络支付网民使用率（%）', type: 'line', data: usageRates, smooth: true, symbol: 'diamond', lineStyle: { width: 3, color: '#e67e22' }, itemStyle: { color: '#e67e22' }, label: { show: true, position: 'top', formatter: '{c}%', fontWeight: 'bold', fontSize: 11 }, yAxisIndex: 1 }], graphic: [{ type: 'text', left: '70%', top: '38%', style: { text: '📈 峰值92.8% (2024)', fill: '#e67e22', fontSize: 11, fontWeight: 'bold' }, z: 80 }] }; combinedChartInstance.setOption(option); combinedChartInitialized = true; window.addEventListener('resize', () => combinedChartInstance && combinedChartInstance.resize()); }
+
+            // ========== 第二部分图表逻辑 ==========
+            let lineChart2, pieChart2, barChart;
+            let lineAnimated = false, pieAnimated = false, barAnimated = false;
+            const lineCategories = ['2024年', '2025年 Q1', '2025年 H1', '2025年 (综合)'];
+            const aliShares = [49.8, 36.2, 32.6, 38.0];
+            const wechatShares = [43.4, 59.7, 55.6, 32.0];
+
+            // 双寡头折线图初始化 —— 增强点的视觉效果：放大、加粗描边、光晕、阴影，曲线更生动
+            function initLineChartZero() {
+                const dom = document.getElementById('trendLineChart');
+                if (!dom) return;
+                lineChart2 = echarts.init(dom);
+                lineChart2.setOption({
+                    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+                    legend: { data: ['支付宝份额', '微信支付(财付通)份额'], left: 'center', top: 0, icon: 'circle', textStyle: { fontSize: 15 } },
+                    grid: { left: '8%', right: '6%', top: '14%', bottom: '8%', containLabel: true },
+                    xAxis: { type: 'category', data: lineCategories, boundaryGap: false, axisLabel: { fontSize: 13 } },
+                    yAxis: { type: 'value', name: '市场份额 (%)', min: 0, max: 70, splitLine: { lineStyle: { type: 'dashed' } }, axisLabel: { fontSize: 13, formatter: '{value}%' } },
+                    series: [
+                        {
+                            name: '支付宝份额', type: 'line', data: [0, 0, 0, 0], smooth: true, symbol: 'circle',
+                            lineStyle: { width: 3.5, color: '#F7B731', shadowBlur: 10, shadowColor: 'rgba(247,183,49,0.4)' },
+                            symbolSize: 14,                          // 点明显放大
+                            borderWidth: 2.5, borderColor: '#ffffff', // 白边突出
+                            itemStyle: { color: '#F7B731', shadowBlur: 12, shadowColor: 'rgba(0,0,0,0.3)' },
+                            label: { show: true, position: 'top', formatter: '{c}%', fontSize: 14, fontWeight: 'bold', backgroundColor: 'rgba(255,245,235,0.7)', padding: [2,6,2,6], borderRadius: 12 },
+                            animationDuration: 3000,
+                            emphasis: { scale: 1.3, focus: 'series' }
+                        },
+                        {
+                            name: '微信支付(财付通)份额', type: 'line', data: [0, 0, 0, 0], smooth: true, symbol: 'diamond',
+                            lineStyle: { width: 3.5, color: '#23B574', shadowBlur: 10, shadowColor: 'rgba(35,181,116,0.4)' },
+                            symbolSize: 15,                          // 菱形更大更醒目
+                            borderWidth: 2.5, borderColor: '#ffffff',
+                            itemStyle: { color: '#23B574', shadowBlur: 12, shadowColor: 'rgba(0,0,0,0.3)' },
+                            label: { show: true, position: 'top', formatter: '{c}%', fontSize: 14, fontWeight: 'bold', backgroundColor: 'rgba(235,255,240,0.7)', padding: [2,6,2,6], borderRadius: 12 },
+                            animationDuration: 1200,
+                            emphasis: { scale: 1.3, focus: 'series' }
+                        }
+                    ]
+                });
+            }
+
+            function animateLine() {
+                if (lineAnimated || !lineChart2) return;
+                lineAnimated = true;
+                lineChart2.setOption({ series: [{ data: aliShares }, { data: wechatShares }], animation: true, animationDuration: 3500 }, false);
+            }
+
+            function initPieZero() { const dom = document.getElementById('pieIntensityChart'); if (!dom) return; pieChart2 = echarts.init(dom); pieChart2.setOption({ tooltip: { trigger: 'item', formatter: '{b}: {d}% <br/>渗透率数值: {c}%' }, legend: { orient: 'vertical', left: 'left', textStyle: { fontSize: 14 } }, series: [{ type: 'pie', radius: ['40%', '68%'], data: [{ name: '支付宝', value: 0 }, { name: '微信支付', value: 0 }], label: { show: true, formatter: '{b}', fontSize: 16 }, animation: false }] }); }
+            // 环形图动画 —— 保持原有的紫色+橙色渐变+立体阴影，绝对不做任何改变
+            function animatePie() {
+                if (pieAnimated || !pieChart2) return;
+                pieAnimated = true;
+                const aliVal = 86.5, wechatVal = 89.3;
+                const total = aliVal + wechatVal;
+                const realData = [
+                    { name: '支付宝 · 渗透强度', value: aliVal, itemStyle: { color: new echarts.graphic.LinearGradient(0, 0, 1, 1, [{ offset: 0, color: '#c27cf0' }, { offset: 1, color: '#7b2eda' }]), shadowBlur: 18, shadowOffsetX: 8, shadowOffsetY: 8, shadowColor: 'rgba(0, 0, 0, 0.45)' }, label: { formatter: `支付宝\n86.5%\n强度占比:${(aliVal / total * 100).toFixed(1)}%` } },
+                    { name: '微信支付 · 渗透强度', value: wechatVal, itemStyle: { color: new echarts.graphic.LinearGradient(0, 0, 1, 1, [{ offset: 0, color: '#ffaa44' }, { offset: 1, color: '#ff5e00' }]), shadowBlur: 18, shadowOffsetX: 8, shadowOffsetY: 8, shadowColor: 'rgba(0, 0, 0, 0.45)' }, label: { formatter: `微信支付\n89.3%\n强度占比:${(wechatVal / total * 100).toFixed(1)}%` } }
+                ];
+                pieChart2.setOption({ series: [{ data: realData, animation: true, animationDuration: 3500 }] });
+            }
+            // 条形图保持原有效果不变
+            const sceneCats = ['即时零售', '电商(实物商品整体)', '量贩式零食店', '盒马鲜生', '拼多多(快消市场)'];
+            const sceneVals = [18.0, 26.1, 20.0, 9.5, 15.0];
+            const barColors = [{ start: '#FF6B6B', end: '#EE5A24' }, { start: '#4ECDC4', end: '#2A9D8F' }, { start: '#F9C74F', end: '#F9844A' }, { start: '#577590', end: '#4A6FA5' }, { start: '#9C89B8', end: '#6C4B7E' }];
+            function initBarZero() { const dom = document.getElementById('sceneBarChart'); if (!dom) return; barChart = echarts.init(dom); barChart.setOption({ tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } }, grid: { left: '12%', right: '6%', top: '8%', bottom: '5%' }, xAxis: { type: 'value', name: '渗透率 (%)', max: 32, axisLabel: { fontSize: 13, formatter: '{value}%' } }, yAxis: { type: 'category', data: sceneCats, axisLabel: { fontWeight: 600, fontSize: 11 } }, series: [{ type: 'bar', data: [0, 0, 0, 0, 0], barWidth: 32, showBackground: true, backgroundStyle: { color: 'rgba(200,225,215,0.4)' }, label: { show: true, position: 'right', formatter: '{c}%' }, animationDuration: 1200 }] }); }
+            function animateBar() { if (barAnimated || !barChart) return; barAnimated = true; const styledData = sceneVals.map((val, idx) => ({ value: val, itemStyle: { color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [{ offset: 0, color: barColors[idx].start }, { offset: 1, color: barColors[idx].end }]), shadowBlur: 6 }, label: { show: true, position: 'right', fontWeight: 'bold', formatter: `${val}%` } })); barChart.setOption({ series: [{ data: styledData, animation: true, animationDuration: 3500, animationEasing: 'cubicOut' }] }); }
+            
+            initLineChartZero(); initPieZero(); initBarZero();
+            const sr = ScrollReveal({ reset: false, distance: '25px', duration: 550, opacity: 0, scale: 0.98, easing: 'cubic-bezier(0.2, 0.8, 0.4, 1)', viewFactor: 0.25, mobile: true });
+            sr.reveal('#part1_module1', { afterReveal: () => drawLineChart(), delay: 80 });
+            sr.reveal('#part1_module2', { afterReveal: () => drawPieChart(), delay: 80 });
+            sr.reveal('#part1_module3', { afterReveal: () => drawCombinedChart(), delay: 100 });
+            const sr2 = ScrollReveal({ distance: '0px', duration: 100, reset: false, viewFactor: 0.2, once: true });
+            sr2.reveal('#part2_module1', { afterReveal: () => { if (!lineAnimated) animateLine(); } });
+            sr2.reveal('#part2_module2', { afterReveal: () => { if (!pieAnimated) animatePie(); } });
+            sr2.reveal('#part2_module3', { afterReveal: () => { if (!barAnimated) animateBar(); } });
+            function checkImmediate() { ['part2_module1', 'part2_module2', 'part2_module3'].forEach(mod => { const el = document.getElementById(mod); if (!el) return; const rect = el.getBoundingClientRect(); if (rect.top < window.innerHeight - 80 && rect.bottom > 60) { if (mod === 'part2_module1') animateLine(); if (mod === 'part2_module2') animatePie(); if (mod === 'part2_module3') animateBar(); } }); }
+            setTimeout(checkImmediate, 400);
+            window.addEventListener('scroll', checkImmediate);
+            window.addEventListener('resize', () => { if (lineChart2) lineChart2.resize(); if (pieChart2) pieChart2.resize(); if (barChart) barChart.resize(); });
+            
+            // 模态框逻辑保持不变
+            const modalOverlay = document.getElementById('modalOverlay'), zoomBtn = document.getElementById('zoomLargeChartBtn'), closeModalBtn = document.getElementById('closeModalBtn');
+            let largeChart = null;
+            function renderLargeChart() { const container = document.getElementById('largeChartContainer'); if (!container) return; if (largeChart) largeChart.dispose(); largeChart = echarts.init(container); const bigOption = { backgroundColor: '#ffffff', tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: function (params) { if (!params || params.length < 2) return ''; return `<strong>${params[0].axisValue}年</strong><br/>👥 用户规模: <span style="color:#0e7f8c;font-weight:bold;">${params[0].value} 亿人</span><br/>📊 网民使用率: <span style="color:#e67e22;font-weight:bold;">${params[1].value}%</span>`; }, backgroundColor: 'rgba(255,255,248,0.98)', borderColor: '#f59e0b', borderWidth: 2, textStyle: { fontSize: 13 } }, legend: { data: ['网络支付用户规模（亿人）', '网络支付网民使用率（%）'], left: 'center', top: 10, textStyle: { fontSize: 14, fontWeight: 500 }, itemWidth: 40, itemHeight: 14 }, grid: { left: '8%', right: '8%', top: '20%', bottom: '8%', containLabel: true }, title: { show: true, text: '中国网络支付用户规模 vs 网民使用率 (2018-2025)', left: 'center', top: 25, textStyle: { fontSize: 18, fontWeight: 'bold', color: '#1e293b' } }, xAxis: { type: 'category', data: years, axisTick: { show: false }, axisLine: { lineStyle: { color: '#334155', width: 2 } }, axisLabel: { fontSize: 13, fontWeight: 500, rotate: 0, interval: 0 } }, yAxis: [{ type: 'value', name: '用户规模（亿人）', nameTextStyle: { fontSize: 13, fontWeight: 500, color: '#0e7f8c' }, min: 0, max: 12, splitLine: { lineStyle: { color: '#e2e8f0', type: 'dashed' } }, axisLabel: { fontSize: 12, formatter: '{value} 亿' } }, { type: 'value', name: '使用率（%）', nameTextStyle: { fontSize: 13, fontWeight: 500, color: '#e67e22' }, min: 60, max: 100, splitLine: { show: false }, axisLabel: { fontSize: 12, formatter: '{value}%' } }], series: [{ name: '网络支付用户规模（亿人）', type: 'line', data: combinedUserCounts, smooth: true, symbol: 'circle', symbolSize: 10, lineStyle: { width: 4, color: '#0e7f8c', shadowBlur: 12 }, areaStyle: { opacity: 0.15, color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: '#0e7f8c' }, { offset: 1, color: '#e0f2fe' }]) }, itemStyle: { color: '#0f5c66', borderWidth: 2, borderColor: '#ffffff' }, label: { show: true, position: 'top', formatter: '{c} 亿', fontWeight: 'bold', fontSize: 13, backgroundColor: 'rgba(255,255,245,0.8)', padding: [4, 10, 4, 10], borderRadius: 20, color: '#0f5c66' }, yAxisIndex: 0 }, { name: '网络支付网民使用率（%）', type: 'line', data: usageRates, smooth: true, symbol: 'diamond', symbolSize: 10, lineStyle: { width: 4, color: '#e67e22', shadowBlur: 12 }, itemStyle: { color: '#e67e22', borderWidth: 2, borderColor: '#fff' }, label: { show: true, position: 'top', formatter: '{c}%', fontWeight: 'bold', fontSize: 13, backgroundColor: 'rgba(255,255,245,0.8)', padding: [4, 10, 4, 10], borderRadius: 20, color: '#c2410c' }, yAxisIndex: 1 }], graphic: [{ type: 'text', left: '72%', top: 75, style: { text: '🔍 移动支付成熟度全球领先', fill: '#2c5a7a', fontSize: 13, fontWeight: 'normal' }, z: 100 }] }; largeChart.setOption(bigOption); window.addEventListener('resize', () => { if (largeChart && modalOverlay.classList.contains('active')) largeChart.resize(); }); }
+            function openModal() { modalOverlay.classList.add('active'); document.body.classList.add('modal-open'); setTimeout(() => { if (!largeChart) renderLargeChart(); else largeChart.resize(); }, 80); }
+            function closeModal() { modalOverlay.classList.remove('active'); document.body.classList.remove('modal-open'); }
+            if (zoomBtn) zoomBtn.addEventListener('click', openModal);
+            if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+            modalOverlay.addEventListener('click', function (e) { if (e.target === modalOverlay) closeModal(); });
+            const modalBar = document.getElementById('modalOverlayBar'), zoomBarBtn = document.getElementById('zoomBarChartBtn'), closeBarBtn = document.getElementById('closeBarModalBtn');
+            let largeBarChart = null;
+            function renderLargeBarChart() { const container = document.getElementById('largeBarChartContainer'); if (!container) return; if (largeBarChart) largeBarChart.dispose(); largeBarChart = echarts.init(container); const styledData = sceneVals.map((val, idx) => ({ value: val, itemStyle: { color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [{ offset: 0, color: barColors[idx].start }, { offset: 1, color: barColors[idx].end }]), shadowBlur: 18, shadowOffsetX: 4, shadowOffsetY: 4, shadowColor: 'rgba(0, 0, 0, 0.35)' }, label: { show: true, position: 'right', fontWeight: 'bold', fontSize: 14, formatter: '{c}%', textShadowBlur: 4, textShadowColor: '#fff' } })); const bigBarOption = { backgroundColor: '#ffffff', tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: '{b}: {c}%' }, title: { show: true, text: '📊 2025年消费场景渗透率对比', left: 'center', top: 20, textStyle: { fontSize: 20, fontWeight: 'bold', color: '#1e293b' } }, grid: { left: '12%', right: '8%', top: '18%', bottom: '8%', containLabel: true }, xAxis: { type: 'value', name: '渗透率 (%)', max: 32, axisLabel: { fontSize: 14, formatter: '{value}%' }, splitLine: { lineStyle: { color: '#e2e8f0', type: 'dashed' } } }, yAxis: { type: 'category', data: sceneCats, axisLabel: { fontSize: 14, fontWeight: 600 }, axisTick: { show: false } }, series: [{ type: 'bar', data: styledData, barWidth: '45%', showBackground: true, backgroundStyle: { color: 'rgba(200, 225, 215, 0.3)', borderRadius: [0, 8, 8, 0] }, label: { show: true, position: 'right', fontWeight: 'bold', fontSize: 14, formatter: '{c}%' }, animation: true, animationDuration: 1800, animationEasing: 'cubicOut' }] }; largeBarChart.setOption(bigBarOption); window.addEventListener('resize', () => { if (largeBarChart && modalBar.classList.contains('active')) largeBarChart.resize(); }); }
+            function openBarModal() { modalBar.classList.add('active'); document.body.classList.add('modal-open'); setTimeout(() => { if (!largeBarChart) renderLargeBarChart(); else largeBarChart.resize(); }, 80); }
+            function closeBarModal() { modalBar.classList.remove('active'); document.body.classList.remove('modal-open'); }
+            if (zoomBarBtn) zoomBarBtn.addEventListener('click', openBarModal);
+            if (closeBarBtn) closeBarBtn.addEventListener('click', closeBarModal);
+            modalBar.addEventListener('click', function (e) { if (e.target === modalBar) closeBarModal(); });
+        })();
+    </script>
+</body>
+</html>
